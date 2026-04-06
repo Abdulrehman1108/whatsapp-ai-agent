@@ -1,0 +1,214 @@
+.dashboard {
+  display: flex;
+  height: 100vh;
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 320px;
+  background-color: #1e293b;
+  border-right: 1px solid #334155;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebarHeader {
+  padding: 1.5rem;
+  border-bottom: 1px solid #334155;
+}
+
+.sidebarHeader h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.convList {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.convItem {
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid #334155;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.convItem:hover {
+  background-color: #2e3d54;
+}
+
+.convItemActive {
+  background-color: #3b82f6;
+}
+
+.convItemActive:hover {
+  background-color: #3b82f6; /* Keep active state flat on hover */
+}
+
+.convPhone {
+  font-weight: 500;
+  font-size: 1.05rem;
+}
+
+.convTime {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.convItemActive .convTime {
+  color: #dbeafe;
+}
+
+/* CHAT AREA */
+.chatArea {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-image: 
+    radial-gradient(circle at 50% 50%, rgba(30, 41, 59, 0.4) 0%, transparent 100%);
+}
+
+.chatHeader {
+  padding: 1.5rem 2rem;
+  background-color: rgba(30, 41, 59, 0.95);
+  border-bottom: 1px solid #334155;
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.chatHeader h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.statusBadge {
+  background-color: #10b981;
+  color: #064e3b;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.messageList {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.messageWrapper {
+  display: flex;
+  width: 100%;
+}
+
+.messageUser {
+  justify-content: flex-end;
+}
+
+.messageAssistant {
+  justify-content: flex-start;
+}
+
+.messageBubble {
+  max-width: 65%;
+  padding: 1rem 1.2rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  position: relative;
+}
+
+.messageUser .messageBubble {
+  background-color: #3b82f6; /* Blue for user */
+  color: white;
+  border-radius: 18px 18px 0px 18px;
+}
+
+.messageAssistant .messageBubble {
+  background-color: #334155; /* Slate for bot */
+  color: #f8fafc;
+  border-radius: 18px 18px 18px 0px;
+}
+
+.messageTime {
+  font-size: 0.7rem;
+  opacity: 0.7;
+  text-align: right;
+  margin-top: 0.5rem;
+}
+
+.chatFooter {
+  padding: 1rem 2rem;
+  background-color: #1e293b;
+  border-top: 1px solid #334155;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+/* UTILS */
+.emptyText {
+  padding: 2rem;
+  text-align: center;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.welcomeState {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #94a3b8;
+}
+
+.welcomeIcon {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  opacity: 0.5;
+}
+
+.welcomeState h2 {
+  color: #f8fafc;
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255,255,255,0.1);
+  border-radius: 50%;
+  border-top-color: #3b82f6;
+  animation: spin 1s ease-in-out infinite;
+}
+
+.loadingWrapper {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
